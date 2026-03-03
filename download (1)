@@ -1,0 +1,52 @@
+[MASTER]
+# Use multiple processes to speed up Pylint
+jobs=1
+
+# Allow loading of arbitrary C extensions
+unsafe-load-any-extension=no
+
+[MESSAGES CONTROL]
+# Disable messages that are too strict for beginner AI/ML projects
+disable=
+    C0114,  # missing-module-docstring (top-level docstring optional for scripts)
+    R0903,  # too-few-public-methods (common in ML data classes)
+    W0212,  # protected-access (sometimes needed in ML experimentation)
+    R0801,  # duplicate-code (acceptable in notebooks/experiments)
+    W0511,  # fixme (TODOs should be allowed during development)
+    C0301   # line-too-long (handled separately below)
+
+[FORMAT]
+# Increase max line length — 79 is too short for ML code with long variable names
+max-line-length=100
+
+# Number of spaces for indentation
+indent-string='    '
+
+[BASIC]
+# Allow short variable names common in ML/data science (x, y, df, lr, etc.)
+good-names=i,j,k,x,y,z,df,lr,v,f,e,n
+
+# Require docstrings on public functions and classes
+# (module-level docstring optional for scripts)
+no-docstring-rgx=^_
+
+[DESIGN]
+# Reasonable function complexity limits for ML scripts
+max-args=8
+max-locals=20
+max-returns=6
+max-branches=12
+max-statements=50
+
+[SIMILARITIES]
+# Minimum lines for duplicate code detection
+min-similarity-lines=10
+
+[TYPECHECK]
+# Common ML libraries that Pylint may not fully understand
+ignored-modules=numpy,pandas,sklearn,torch,tensorflow,cv2
+
+[REPORTS]
+# Show a score at the end
+score=yes
+output-format=text
